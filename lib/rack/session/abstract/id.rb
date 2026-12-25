@@ -158,7 +158,7 @@ module Rack
 
         def exists?
           return @exists if instance_variable_defined?(:@exists)
-          @data = {}
+          @data ||= {}
           @exists = @store.send(:session_exists?, @req)
         end
 
