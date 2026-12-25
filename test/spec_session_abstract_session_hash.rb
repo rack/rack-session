@@ -44,6 +44,14 @@ describe Rack::Session::Abstract::SessionHash do
     opts.wont_be_same_as(h)
   end
 
+  it "#exists? keeps data that was already written" do
+    hash[:foo] = :changed
+
+    assert_equal true, hash.exists?
+    assert_equal :changed, hash[:foo]
+    assert_equal ["foo", "baz", "x"], hash.keys
+  end
+
   it "#keys returns keys" do
     assert_equal ["foo", "baz", "x"], hash.keys
   end
